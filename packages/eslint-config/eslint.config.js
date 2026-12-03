@@ -63,7 +63,7 @@ export default [
   },
   barrelBoundary.configs['flat/recommended'],
   {
-    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 2022,

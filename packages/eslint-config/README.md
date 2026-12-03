@@ -70,7 +70,7 @@ If your project policy allows it, you can instead add the missing symbol to the 
 
 ## Dead code (knip)
 
-ESLint cannot report an export that no module imports. The plugin rule `import-x/no-unused-modules` needs a legacy `.eslintrc` file, and it costs about 9 to 10 seconds per lint process. Knip reads the module graph and reports dead exports as a separate check.
+ESLint cannot report an export that no module imports. The plugin rule `import-x/no-unused-modules` needs a legacy `.eslintrc` file, and it costs about 9 to 10 seconds per lint process. Knip reads the module graph and reports dead exports and exported types as a separate check.
 
 Install knip:
 
@@ -98,18 +98,18 @@ Create a `knip.json` file at the repository root:
 {
   "entry": ["src/index.ts"],
   "project": ["src/**/*.ts"],
-  "ignoreExportsUsedInFile": true,
-  "include": ["exports"]
+  "include": ["exports", "types"]
 }
 ```
 
 The keys that matter:
 
-- `entry` names the files that the rest of the program uses. Knip also reads `exports`, `main`, and `bin` from `package.json` automatically.
+- `entry` names the files that the rest of the program uses. Knip also reads `exports`, `main`, and `bin` from `package.json` automatically. Knip does not report unused exports in entry files by default, because the entry file usually holds the public API. Set `includeEntryExports` to `true` for a self-contained project whose entry file must not export unused symbols.
 - `project` names the files that knip analyzes.
-- `ignoreExportsUsedInFile` keeps an export that the same file uses.
 - `ignoreDependencies` names packages that knip must not report.
-- `include` limits the report to the named issue types. `["exports"]` reports unused exports only. The `pnpm knip --include exports` command does the same for one run.
+- `include` limits the report to the named issue types. `["exports", "types"]` reports unused exports and unused exported types. The `pnpm knip --include exports,types` command does the same for one run.
+
+Knip reports an export that only its own file uses, because the symbol does not need the `export` keyword. Remove the keyword to keep the symbol local to the module.
 
 Knip exits 0 when it finds no issue, 1 when it finds an issue, and 2 on bad input or an internal error. A CI job fails on exit code 1.
 

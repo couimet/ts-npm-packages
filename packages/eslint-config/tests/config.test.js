@@ -38,6 +38,8 @@ const DEAD_EXPORT = 'export const NEVER_IMPORTED = 3;\n';
 
 const JEST_GLOBALS = ["describe('fixture', () => {", "  it('passes', () => {", '    expect(true).toBe(true);', '  });', '});', ''].join('\n');
 
+const TYPED_EXPORT = 'export const value: number = 1;\n';
+
 /**
  * @param {string} code
  * @param {string} filePath
@@ -46,6 +48,7 @@ const JEST_GLOBALS = ["describe('fixture', () => {", "  it('passes', () => {", '
 // eslint-disable-next-line @typescript-eslint/typedef -- JSDoc @param already provides the type
 async function lintRuleIds(code, filePath) {
   const [result] = await eslint.lintText(code, { filePath });
+  expect(result.fatalErrorCount).toBe(0);
   return result.messages.map((message) => message.ruleId);
 }
 
@@ -72,6 +75,16 @@ describe('core recommended rules', () => {
     const ruleIds = await lintRuleIds(DEAD_EXPORT, 'fixture.ts');
 
     expect(ruleIds).toEqual([]);
+  });
+});
+
+describe('file selectors', () => {
+  it('parses a typed export in a .mts or .cts file', async () => {
+    for (const filePath of ['fixture.mts', 'fixture.cts']) {
+      const ruleIds = await lintRuleIds(TYPED_EXPORT, filePath);
+
+      expect(ruleIds).toEqual([]);
+    }
   });
 });
 
