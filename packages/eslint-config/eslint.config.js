@@ -1,6 +1,7 @@
 import prettierOptions from './prettier.js';
 
 import barrelImports from '@couimet/eslint-plugin-barrel-imports';
+import js from '@eslint/js';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import prettierConfig from 'eslint-config-prettier';
@@ -78,6 +79,7 @@ export default [
       'barrel-imports': barrelImports,
     },
     rules: {
+      ...js.configs.recommended.rules,
       ...tsPlugin.configs.recommended.rules,
       ...prettierConfig.rules,
 
@@ -137,5 +139,16 @@ export default [
 
       'unicorn/prefer-node-protocol': 'error',
     },
+  },
+  // Turns off core rules that TypeScript covers, and turns on no-var, prefer-const,
+  // prefer-rest-params and prefer-spread. Scoped to TypeScript files, so no-undef
+  // stays active for JavaScript.
+  tsPlugin.configs['flat/eslint-recommended'],
+  {
+    files: ['**/*.{test,spec}.{js,jsx,mjs,cjs}', '**/{__tests__,tests}/**/*.{js,jsx,mjs,cjs}'],
+    languageOptions: {
+      globals: globals.jest,
+    },
+    name: 'couimet/jest-globals',
   },
 ];

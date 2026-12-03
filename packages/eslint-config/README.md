@@ -68,6 +68,60 @@ export default [
 
 If your project policy allows it, you can instead add the missing symbol to the barrel.
 
+## Dead code (knip)
+
+ESLint cannot report an export that no module imports. The plugin rule `import-x/no-unused-modules` needs a legacy `.eslintrc` file, and it costs about 9 to 10 seconds per lint process. Knip reads the module graph and reports dead exports as a separate check.
+
+Install knip:
+
+```bash
+pnpm add -D knip typescript @types/node
+```
+
+Add a `knip` script to the `scripts` map in `package.json`, then run it:
+
+```json
+{
+  "scripts": {
+    "knip": "knip"
+  }
+}
+```
+
+```bash
+pnpm knip
+```
+
+Create a `knip.json` file at the repository root:
+
+```json
+{
+  "entry": ["src/index.ts"],
+  "project": ["src/**/*.ts"],
+  "ignoreExportsUsedInFile": true,
+  "include": ["exports"]
+}
+```
+
+The keys that matter:
+
+- `entry` names the files that the rest of the program uses. Knip also reads `exports`, `main`, and `bin` from `package.json` automatically.
+- `project` names the files that knip analyzes.
+- `ignoreExportsUsedInFile` keeps an export that the same file uses.
+- `ignoreDependencies` names packages that knip must not report.
+- `include` limits the report to the named issue types. `["exports"]` reports unused exports only. The `pnpm knip --include exports` command does the same for one run.
+
+Knip exits 0 when it finds no issue, 1 when it finds an issue, and 2 on bad input or an internal error. A CI job fails on exit code 1.
+
+Add the check to a CI job:
+
+```yaml
+- name: Dead code check
+  run: pnpm knip
+```
+
+The reusable workflow `couimet/github-actions/.github/workflows/typescript-ci-checks.yml` will carry this step. The tracking issue is [couimet/github-actions#147](https://github.com/couimet/github-actions/issues/147).
+
 ## Default ignores
 
 The ESLint config includes a set of default ignores for build output, cache directories, and tooling artifacts. See the `ignores` array in `eslint.config.js` for the current list.
