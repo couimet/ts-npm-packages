@@ -25,6 +25,10 @@ const UNUSED_PRIVATE_MEMBER = [
 
 const AMBIENT_TYPE = ['export function makeTimer(): NodeJS.Timeout {', '  return setTimeout(() => undefined, 0);', '}', ''].join('\n');
 
+const AMBIENT_PRIVATE_MEMBER = ['export declare class Probe {', '  #private;', '}', ''].join('\n');
+
+const UNDEFINED_GLOBAL = 'console.log(missingValue);\n';
+
 const OVERLOAD = [
   'export function parse(value: string): string;',
   'export function parse(value: number): number;',
@@ -59,6 +63,14 @@ describe('core recommended rules', () => {
     expect(ruleIds).toContain('no-unused-private-class-members');
   });
 
+  it('accepts an ambient private marker in a declaration file', async () => {
+    for (const filePath of ['fixture.d.ts', 'fixture.d.mts', 'fixture.d.cts']) {
+      const ruleIds = await lintRuleIds(AMBIENT_PRIVATE_MEMBER, filePath);
+
+      expect(ruleIds).not.toContain('no-unused-private-class-members');
+    }
+  });
+
   it('accepts an ambient NodeJS type without a no-undef report', async () => {
     const ruleIds = await lintRuleIds(AMBIENT_TYPE, 'fixture.ts');
 
@@ -69,6 +81,12 @@ describe('core recommended rules', () => {
     const ruleIds = await lintRuleIds(OVERLOAD, 'fixture.ts');
 
     expect(ruleIds).not.toContain('no-redeclare');
+  });
+
+  it('reports an undefined global in a JavaScript file', async () => {
+    const ruleIds = await lintRuleIds(UNDEFINED_GLOBAL, 'fixture.js');
+
+    expect(ruleIds).toContain('no-undef');
   });
 
   it('does not report an export that no module imports, because knip owns that check', async () => {

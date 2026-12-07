@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Added the `@eslint/js` recommended rules and the typescript-eslint `eslint-recommended` overrides. Lint now reports an unused private class member. Documented knip as the dead-export check.
+- Added the `@eslint/js` recommended rules and the typescript-eslint `eslint-recommended` overrides, with `@eslint/js` as a new peer dependency at `>=10.0.0`. Lint now reports an unused private class member, except in declaration files. Documented knip as the dead-export check.
 
 ## [1.3.1]
 

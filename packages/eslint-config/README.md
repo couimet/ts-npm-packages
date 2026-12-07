@@ -72,10 +72,16 @@ If your project policy allows it, you can instead add the missing symbol to the 
 
 ESLint cannot report an export that no module imports. The plugin rule `import-x/no-unused-modules` needs a legacy `.eslintrc` file, and it costs about 9 to 10 seconds per lint process. Knip reads the module graph and reports dead exports and exported types as a separate check.
 
-Install knip:
+Install knip in the package that runs the check:
 
 ```bash
 pnpm add -D knip typescript @types/node
+```
+
+At a pnpm workspace root, add the `-w` flag:
+
+```bash
+pnpm add -Dw knip typescript @types/node
 ```
 
 Add a `knip` script to the `scripts` map in `package.json`, then run it:
@@ -92,7 +98,7 @@ Add a `knip` script to the `scripts` map in `package.json`, then run it:
 pnpm knip
 ```
 
-Create a `knip.json` file at the repository root:
+Create a `knip.json` file at the repository root of a single-project repository:
 
 ```json
 {
@@ -108,6 +114,24 @@ The keys that matter:
 - `project` names the files that knip analyzes.
 - `ignoreDependencies` names packages that knip must not report.
 - `include` limits the report to the named issue types. `["exports", "types"]` reports unused exports and unused exported types. The `pnpm knip --include exports,types` command does the same for one run.
+
+In a repository with workspaces, knip ignores the root-level `entry` and `project` options. Configure each workspace under the `workspaces` key instead, and name the root project `"."`:
+
+```json
+{
+  "include": ["exports", "types"],
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.js"],
+      "project": ["scripts/**/*.js"]
+    },
+    "packages/*": {
+      "entry": ["src/index.ts"],
+      "project": ["src/**/*.ts"]
+    }
+  }
+}
+```
 
 Knip reports an export that only its own file uses, because the symbol does not need the `export` keyword. Remove the keyword to keep the symbol local to the module.
 

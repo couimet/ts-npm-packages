@@ -144,6 +144,16 @@ export default [
   // prefer-rest-params and prefer-spread. Scoped to TypeScript files, so no-undef
   // stays active for JavaScript.
   tsPlugin.configs['flat/eslint-recommended'],
+  // An ambient class declares a private marker to keep nominal typing. No
+  // implementation exists to read the marker, so the core rule reports a false
+  // positive in a declaration file.
+  {
+    files: ['**/*.d.ts', '**/*.d.mts', '**/*.d.cts'],
+    rules: {
+      'no-unused-private-class-members': 'off',
+    },
+    name: 'couimet/declaration-files',
+  },
   {
     files: ['**/*.{test,spec}.{js,jsx,mjs,cjs}', '**/{__tests__,tests}/**/*.{js,jsx,mjs,cjs}'],
     languageOptions: {
