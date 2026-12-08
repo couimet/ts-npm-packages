@@ -1,6 +1,7 @@
 import prettierOptions from './prettier.js';
 
 import barrelImports from '@couimet/eslint-plugin-barrel-imports';
+import js from '@eslint/js';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import prettierConfig from 'eslint-config-prettier';
@@ -62,7 +63,7 @@ export default [
   },
   barrelBoundary.configs['flat/recommended'],
   {
-    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 2022,
@@ -78,6 +79,7 @@ export default [
       'barrel-imports': barrelImports,
     },
     rules: {
+      ...js.configs.recommended.rules,
       ...tsPlugin.configs.recommended.rules,
       ...prettierConfig.rules,
 
@@ -137,5 +139,26 @@ export default [
 
       'unicorn/prefer-node-protocol': 'error',
     },
+  },
+  // Turns off core rules that TypeScript covers, and turns on no-var, prefer-const,
+  // prefer-rest-params and prefer-spread. Scoped to TypeScript files, so no-undef
+  // stays active for JavaScript.
+  tsPlugin.configs['flat/eslint-recommended'],
+  // An ambient class declares a private marker to keep nominal typing. No
+  // implementation exists to read the marker, so the core rule reports a false
+  // positive in a declaration file.
+  {
+    files: ['**/*.d.ts', '**/*.d.mts', '**/*.d.cts'],
+    rules: {
+      'no-unused-private-class-members': 'off',
+    },
+    name: 'couimet/declaration-files',
+  },
+  {
+    files: ['**/*.{test,spec}.{js,jsx,mjs,cjs}', '**/{__tests__,tests}/**/*.{js,jsx,mjs,cjs}'],
+    languageOptions: {
+      globals: globals.jest,
+    },
+    name: 'couimet/jest-globals',
   },
 ];

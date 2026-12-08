@@ -281,7 +281,7 @@ describe('DetailedError with enum codes', () => {
   it('is catchable via instanceof guard with else re-throw', () => {
     const thrown = new ProjectError({ code: ProjectCodes.TIMEOUT, message: 'timed out' });
 
-    let caught = false;
+    let caught: boolean | undefined;
     try {
       throw thrown;
     } catch (err) {
