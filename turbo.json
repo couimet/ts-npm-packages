@@ -79,6 +79,36 @@
       "dependsOn": ["build", "@couimet/express-tools#build"],
       "outputs": []
     },
+    "@couimet/logger-composer#test": {
+      "dependsOn": ["build", "@couimet/logger-contract#build", "@couimet/logger-enricher-contract#build", "@couimet/logger-contract-testing#build"],
+      "outputs": []
+    },
+    "@couimet/logger-composer#typecheck": {
+      "dependsOn": ["build", "@couimet/logger-contract#build", "@couimet/logger-enricher-contract#build"],
+      "outputs": []
+    },
+    "@couimet/logger-enricher-contract#test": {
+      "dependsOn": ["build", "@couimet/logger-contract#build"],
+      "outputs": []
+    },
+    "@couimet/logger-enricher-contract#typecheck": {
+      "dependsOn": ["build", "@couimet/logger-contract#build"],
+      "outputs": []
+    },
+    "@couimet/logger-enricher-execution-context#test": {
+      "dependsOn": [
+        "build",
+        "@couimet/dynamic-testing#build",
+        "@couimet/execution-context#build",
+        "@couimet/logger-contract#build",
+        "@couimet/logger-enricher-contract#build"
+      ],
+      "outputs": []
+    },
+    "@couimet/logger-enricher-execution-context#typecheck": {
+      "dependsOn": ["build", "@couimet/execution-context#build", "@couimet/logger-contract#build", "@couimet/logger-enricher-contract#build"],
+      "outputs": []
+    },
     "typecheck": {
       "dependsOn": ["build"],
       "outputs": []
