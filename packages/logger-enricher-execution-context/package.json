@@ -1,0 +1,65 @@
+{
+  "name": "@couimet/logger-enricher-execution-context",
+  "version": "0.1.0",
+  "description": "Logger enricher that copies execution-context attributes and ids into each log record",
+  "homepage": "https://github.com/couimet/ts-npm-packages/tree/main/packages/logger-enricher-execution-context#readme",
+  "bugs": {
+    "url": "https://github.com/couimet/ts-npm-packages/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:couimet/ts-npm-packages.git",
+    "directory": "packages/logger-enricher-execution-context"
+  },
+  "license": "MIT",
+  "author": "Charles Ouimet <charles.ouimet@gmail.com>",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
+    "clean:all": "pnpm clean && rm -rf node_modules .eslintcache *.log",
+    "clean:deps": "rm -rf node_modules",
+    "format": "prettier --check .",
+    "test": "jest --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "prettier": "@couimet/eslint-config/prettier",
+  "devDependencies": {
+    "@couimet/dynamic-testing": "workspace:*",
+    "@couimet/eslint-config": "workspace:*",
+    "@couimet/execution-context": "workspace:*",
+    "@couimet/logger-contract": "workspace:*",
+    "@couimet/logger-enricher-contract": "workspace:*",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.5",
+    "eslint": "^10.10.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.9.8",
+    "ts-jest": "^29.4.12",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@couimet/execution-context": ">=0.1.0",
+    "@couimet/logger-contract": ">=1.0.0",
+    "@couimet/logger-enricher-contract": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
