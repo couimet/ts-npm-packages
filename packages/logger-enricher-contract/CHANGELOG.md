@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Initial release, ported from the rabbit-maximizer incubation at https://github.com/couimet/rabbit-maximizer/tree/48c5154b8232ffc3bb4c5b4c6e083d73317a7aff/src/external-deps/couimet/logger-enricher-contract.
+- Initial release, ported from the rabbit-maximizer incubation at <https://github.com/couimet/rabbit-maximizer/tree/48c5154b8232ffc3bb4c5b4c6e083d73317a7aff/src/external-deps/couimet/logger-enricher-contract>.
 
 <!-- changelog-links -->
 
