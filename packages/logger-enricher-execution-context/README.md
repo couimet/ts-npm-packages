@@ -7,7 +7,7 @@
 ## Install
 
 ```bash
-pnpm add @couimet/logger-enricher-execution-context @couimet/execution-context @couimet/logger-contract @couimet/logger-enricher-contract
+pnpm add @couimet/logger-enricher-execution-context @couimet/logger-composer @couimet/execution-context @couimet/logger-contract @couimet/logger-enricher-contract
 ```
 
 The package declares `@couimet/execution-context`, `@couimet/logger-contract`, and `@couimet/logger-enricher-contract` as peer dependencies. pnpm or npm installs them automatically.
@@ -17,14 +17,17 @@ The package declares `@couimet/execution-context`, `@couimet/logger-contract`, a
 Compose the enricher into a logger:
 
 ```typescript
+import { ExecutionContext } from '@couimet/execution-context';
 import { executionContextEnricher } from '@couimet/logger-enricher-execution-context';
 import { createLogger } from '@couimet/logger-composer';
 import { getLogger } from '@couimet/logger-contract';
 
 const logger = createLogger({ adapter: getLogger(), enrichments: [executionContextEnricher] });
 
-logger.info({ fn: 'chargeCustomer' }, 'charge started');
-// The context also carries correlation_id, request_id, and the stored attributes.
+ExecutionContext.run({ correlationId: 'corr-123', requestId: 'req-456', attributes: { tenant: 'acme' } }, () => {
+  logger.info({ fn: 'chargeCustomer' }, 'charge started');
+});
+// The context also carries correlation_id, request_id, and tenant.
 ```
 
 ## API reference

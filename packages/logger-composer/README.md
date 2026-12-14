@@ -17,8 +17,13 @@ The package declares `@couimet/logger-contract` and `@couimet/logger-enricher-co
 ```typescript
 import { createLogger } from '@couimet/logger-composer';
 import { getLogger } from '@couimet/logger-contract';
+import type { LoggerEnricher } from '@couimet/logger-enricher-contract';
 
-const logger = createLogger({ adapter: getLogger(), enrichments: [executionContextEnricher] });
+const serviceEnricher: LoggerEnricher = {
+  enrich: (context) => ({ ...context, service: 'billing' }),
+};
+
+const logger = createLogger({ adapter: getLogger(), enrichments: [serviceEnricher] });
 
 logger.info({ fn: 'chargeCustomer' }, 'charge started');
 ```

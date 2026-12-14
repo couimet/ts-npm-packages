@@ -52,7 +52,7 @@
   },
   "peerDependencies": {
     "@couimet/logger-contract": ">=1.0.0",
-    "@couimet/logger-enricher-contract": "workspace:*"
+    "@couimet/logger-enricher-contract": ">=0.1.0"
   },
   "engines": {
     "node": ">=24"
