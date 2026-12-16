@@ -42,6 +42,9 @@ graph LR
     logger-enricher-execution-context -.-> execution-context
     logger-enricher-execution-context -.-> logger-contract
     logger-enricher-execution-context -.-> logger-enricher-contract
+    prisma-repo -.-> detailed-error
+    prisma-repo -.-> logger-contract
+    prisma-repo -.-> prisma-extension-soft-delete
 ```
 
 - Solid arrows (`-->`) mark a `dependencies` edge and dotted arrows (`-.->`) mark a `peerDependencies` edge.
@@ -69,6 +72,8 @@ graph LR
 | [`@couimet/logger-enricher-contract`](packages/logger-enricher-contract/README.md) [npm](https://www.npmjs.com/package/@couimet/logger-enricher-contract)                            | Logger enrichment contract — a `LoggerEnricher` adds keys to the logging context.                              | —                                                                                                                                                   |
 | [`@couimet/logger-enricher-execution-context`](packages/logger-enricher-execution-context/README.md) [npm](https://www.npmjs.com/package/@couimet/logger-enricher-execution-context) | Logger enricher that copies execution-context attributes and ids into each log record.                         | —                                                                                                                                                   |
 | [`@couimet/markdownlint-config`](packages/markdownlint-config/README.md) [npm](https://www.npmjs.com/package/@couimet/markdownlint-config)                                           | Shared markdownlint configuration with aligned table-padding enforcement.                                      | —                                                                                                                                                   |
+| [`@couimet/prisma-extension-soft-delete`](packages/prisma-extension-soft-delete/README.md) [npm](https://www.npmjs.com/package/@couimet/prisma-extension-soft-delete)                | Prisma client extension that filters soft-deleted rows with the reverse boolean is_not_deleted column naming.  | —                                                                                                                                                   |
+| [`@couimet/prisma-repo`](packages/prisma-repo/README.md) [npm](https://www.npmjs.com/package/@couimet/prisma-repo)                                                                   | Base Prisma repository with typed error mapping, transaction enforcement, and soft-delete support.             | —                                                                                                                                                   |
 
 ### Testing utilities
 
