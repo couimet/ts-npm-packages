@@ -1,0 +1,61 @@
+{
+  "name": "@couimet/prisma-extension-soft-delete",
+  "version": "0.1.0",
+  "description": "Prisma client extension for soft delete using reverse boolean is_not_deleted column naming",
+  "homepage": "https://github.com/couimet/ts-npm-packages/tree/main/packages/prisma-extension-soft-delete#readme",
+  "bugs": {
+    "url": "https://github.com/couimet/ts-npm-packages/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:couimet/ts-npm-packages.git",
+    "directory": "packages/prisma-extension-soft-delete"
+  },
+  "license": "MIT",
+  "author": "Charles Ouimet <charles.ouimet@gmail.com>",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
+    "clean:all": "pnpm clean && rm -rf node_modules .eslintcache *.log",
+    "clean:deps": "rm -rf node_modules",
+    "format": "prettier --check .",
+    "test": "jest --coverage && pnpm test:integration",
+    "test:integration": "jest --config jest.integration.config.js --no-coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "prettier": "@couimet/eslint-config/prettier",
+  "devDependencies": {
+    "@couimet/eslint-config": "workspace:*",
+    "@prisma/adapter-better-sqlite3": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.5",
+    "better-sqlite3": "^13.0.3",
+    "eslint": "^10.10.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.9.8",
+    "prisma": "^7.9.1",
+    "ts-jest": "^29.4.12",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

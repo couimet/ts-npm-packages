@@ -109,6 +109,20 @@
       "dependsOn": ["build", "@couimet/execution-context#build", "@couimet/logger-contract#build", "@couimet/logger-enricher-contract#build"],
       "outputs": []
     },
+    "@couimet/prisma-repo#test": {
+      "dependsOn": [
+        "build",
+        "@couimet/detailed-error#build",
+        "@couimet/logger-contract#build",
+        "@couimet/logger-contract-testing#build",
+        "@couimet/prisma-extension-soft-delete#build"
+      ],
+      "outputs": []
+    },
+    "@couimet/prisma-repo#typecheck": {
+      "dependsOn": ["build", "@couimet/detailed-error#build", "@couimet/logger-contract#build", "@couimet/prisma-extension-soft-delete#build"],
+      "outputs": []
+    },
     "typecheck": {
       "dependsOn": ["build"],
       "outputs": []
